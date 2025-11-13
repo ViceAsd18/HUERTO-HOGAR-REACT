@@ -2,3 +2,24 @@ body {
     background-color: #F7F7F7;
     margin: 0;
 }
+
+/*NAVBAR Cliente*/
+.btn-navbar-cliente:hover {
+    background-color: #2E8B57 !important;
+    color: #FFFFFF !important;
+}
+
+/* --- NAVBAR CLIENTE RESPONSIVE --- */
+.navbar-menu-button {
+    display: none;
+}
+
+@media (max-width: 780px) {
+    .navbar-links-desktop {
+        display: none;
+    }
+
+    .navbar-menu-button {
+        display: inline-flex;
+    }
+}

@@ -1,26 +1,52 @@
-import ButtonGrupoLinks from "componentes/moleculas/BarraNavegacion/ButtonGrupoLinks"
-import CarritoGrupo from "componentes/moleculas/BarraNavegacion/CarritoGrupo"
-import Logo from "componentes/atomos/BarraNavegacion/Logo"
+import { useState } from "react"
+import { Layout, Row, Col, Drawer } from "antd"
 
-const contenedorStyle : React.CSSProperties = {
-    display : 'flex',
-    justifyContent : 'space-between',
-    alignItems : 'center',
-    padding : '10px 20px',
-    backgroundColor : '#FFFFFF',
-    borderBottom : '2px solid #E5E7EB',
-    position: 'sticky',
-    top: 0,
-    zIndex: 1000,
-}
+import ButtonGrupoLinks from "componentes/moleculas/BarraNavegacion/BotonGrupoLinks"
+import CarritoIcono from "componentes/atomos/BarraNavegacion/CarritoIcono"
+import BtnHamburguesa from "componentes/atomos/BarraNavegacion/BtnHamburguesa"
+import Imagen from "componentes/atomos/General/Imagen"
+
+const { Header } = Layout
+
+const LogoHuerto = 'assets/logo-huerto-hogar.png';
 
 const BarraNavegacion = () => {
+    const [open, setOpen] = useState(false)
+
     return (
-        <div style={contenedorStyle}>
-            <Logo/>
-            <ButtonGrupoLinks />
-            <CarritoGrupo />
-        </div>
+        <Header
+            style={{
+                backgroundColor: "#fff",
+                borderBottom: "2px solid #E5E7EB",
+                position: "sticky",
+                top: 0,
+                zIndex: 1000,
+                height: "auto",
+                padding: "10px 30px",
+                lineHeight: "normal",
+            }}
+        >
+            <Row align="middle" justify="space-between" wrap={false}>
+                <Col flex="none">
+                    <Imagen src={LogoHuerto} alt="Logo Huerto Hogar" style={{ width: 120, height: 'auto' }} preview={true}/>
+                </Col>
+
+                <Col flex="auto" style={{ textAlign: "center" }}>
+                    <div className="navbar-links-desktop">
+                        <ButtonGrupoLinks />
+                    </div>
+                </Col>
+
+                <Col flex="none" style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                    <CarritoIcono />
+                    <BtnHamburguesa onClick={() => setOpen(true)} />
+                </Col>
+            </Row>
+
+            <Drawer title="Menú" placement="right" onClose={() => setOpen(false)} open={open}>
+                <ButtonGrupoLinks direction="vertical"/>
+            </Drawer>
+        </Header>
     )
 }
 
