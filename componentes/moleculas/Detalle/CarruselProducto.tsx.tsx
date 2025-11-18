@@ -7,31 +7,16 @@ interface Props {
 }
 
 const contenedorStyle : React.CSSProperties = {
-    display : 'flex',
-    flexDirection : 'column',
-    gap : 16,
-    maxWidth : 800,
-    height : 700,
-    overflow : 'hidden',
-
+    border : '2px solid green'
 }
 
 const imagenStyle : React.CSSProperties = {
-    display : 'flex',
-    gap : 12,
-    justifyContent : 'start',
-    overflow : 'auto',
-    //minHeight : 100,
-    height : '80%'
+    border : '2px solid red'
 }
 
 const contenedorMiniaturas : React.CSSProperties = {
-    display : 'flex',
-    gap : 12,
-    justifyContent : 'start',
-    overflow : 'auto',
-    height : '20%'
-}
+    border : '2px solid blue',
+}  
 
 const CarruselProducto = ({imagenes} : Props) => {
     
